@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scientific calculator</title>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/10.6.4/math.js"
+        integrity="sha512-BbVEDjbqdN3Eow8+empLMrJlxXRj5nEitiCAK5A1pUr66+jLVejo3PmjIaucRnjlB0P9R3rBUs3g5jXc8ti+fQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: larger;
+            background-color: blanchedalmond;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        table {
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 10px;
+            background-color: lightgray;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+            transition: box-shadow 0.3s ease;
+        }
+
+        input[type="button"] {
+            width: 100%;
+            padding: 20px 40px;
+            background-color: #dce7f1;
+            color: black;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input[type="button"]:hover {
+            background-color: #e6eff7;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="button"]:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3) inset;
+        }
+
+        #result {
+            transition: box-shadow 0.2s ease;
+        }
+
+        #result:focus {
+            box-shadow: 0 0 10px rgba(0, 130, 255, 0.5);
+        }
+
+        input[type="text"] {
+            padding: 20px 30px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            border: 2px solid black;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 0;
+            background-color: #dce7f1;
+            border: 2px solid black;
+            border-radius: 2px;
+            width: 120px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 10px;
+        }
+
+        div#history {
+            width: 300px;
+            margin: 20px auto;
+            padding: 10px;
+            background: white;
+            border: 2px solid black;
+            border-radius: 5px;
+        }
+
+        .topnav {
+            background-color: #333;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 14px 0
+        }
+
+        .topnav a
+        {
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .topnav a:hover
+        {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Calculator</h1>
+
+    <div class="topnav"><a href="basic.html">Basic calculator</a></div>
+
+    <table>
+        <tr>
+            <td colspan="3"><input type="text" id="result"></td>
+            <td><input type="button" value="C" onclick="clr()"></td>
+            <td><input type="button" value="(" onclick="dis('(')"></td>
+            <td><input type="button" value=")" onclick="dis(')')"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="1" onclick="dis('1')"></td>
+            <td><input type="button" value="2" onclick="dis('2')"></td>
+            <td><input type="button" value="3" onclick="dis('3')"></td>
+            <td><input type="button" value="/" onclick="dis('/')"></td>
+            <td><input type="button" value="√" onclick="dis('sqrt(')"></td>
+            <td><input type="button" value="sin" onclick="dis('sin(')"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="4" onclick="dis('4')"></td>
+            <td><input type="button" value="5" onclick="dis('5')"></td>
+            <td><input type="button" value="6" onclick="dis('6')"></td>
+            <td><input type="button" value="*" onclick="dis('*')"></td>
+            <td><input type="button" value="x²" onclick="dis('^2')"></td>
+            <td><input type="button" value="cos" onclick="dis('cos(')"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="7" onclick="dis('7')"></td>
+            <td><input type="button" value="8" onclick="dis('8')"></td>
+            <td><input type="button" value="9" onclick="dis('9')"></td>
+            <td><input type="button" value="-" onclick="dis('-')"></td>
+            <td><input type="button" value="x³" onclick="dis('^3')"></td>
+            <td><input type="button" value="tan" onclick="dis('tan(')"></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="0" onclick="dis('0')"></td>
+            <td><input type="button" value="." onclick="dis('.')"></td>
+            <td><input type="button" value="=" onclick="solve()"></td>
+            <td><input type="button" value="+" onclick="dis('+')"></td>
+            <td><input type="button" value="^" onclick="dis('^')"></td>
+            <td><input type="button" value="π" onclick="dis('pi')"></td>
+        </tr>
+    </table>
+
+    <h3>History</h3>
+    <div id="history"></div>
+    <button onclick="clearHistory()"
+        style="margin:10px auto; display:block; padding:10px 20px; font-size:18px; font-weight:bold; border-radius:5px;">Clear
+        History</button>
+
+
+    <script>
+        function dis(val) {
+            document.getElementById("result").value += val;
+        }
+
+        function solve() {
+            let x = document.getElementById("result").value;
+            try {
+                let y = math.evaluate(x);
+                document.getElementById("result").value = y;
+                const entry = document.createElement("div");
+                entry.textContent = `${x} = ${y}`;
+                document.getElementById("history").appendChild(entry);
+            }
+            catch (err) {
+                document.getElementById("result").value = "Error";
+            }
+        }
+
+        function clearHistory() {
+            document.getElementById("history").innerHTML = "";
+        }
+
+        function clr() {
+            document.getElementById("result").value = "";
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                solve();
+            }
+        });
+    </script>
+</body>
+
+</html>
